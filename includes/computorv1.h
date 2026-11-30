@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   computorv1.h                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: keschouf <keschouf42@student.42.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 14:09:23 by keschouf          #+#    #+#             */
+/*   Updated: 2026/11/30 09:05:23 by keschouf         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #pragma once
 #include <stdlib.h>
 #include <stdbool.h>
@@ -22,12 +34,12 @@ typedef struct s_final
 }               t_final;
 
 //calc
-void    complexe(t_final* final);
+void    complexe(t_final* final, double res);
 void    discriminant(t_final* final);
 int     reduc_deg(t_final* final, int deg);
 void    solution(t_final* final, int deg);
 void    reduc_form(t_final* final, int deg);
-void    calc(t_struct *left, t_struct *right, int deg);
+int     calc(t_struct *left, t_struct *right, int deg);
 
 //debug
 void    show_struct(t_struct *left, t_struct *right);
@@ -38,7 +50,6 @@ void    discriminant(t_final* final);
 void    reduc_form(t_final* final, int deg);
 int     reduc_deg(t_final* final, int deg);
 void    solution(t_final* final, int deg);
-void    calc(t_struct *left, t_struct *right, int deg);
 int     main(int ac, char **av);
 
 //parsing

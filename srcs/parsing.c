@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: keschouf <keschouf42@student.42.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 14:09:17 by keschouf          #+#    #+#             */
+/*   Updated: 2026/11/30 08:30:46 by keschouf         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "computorv1.h"
 
 int fill_exponent(char *str, int *i, int *exp, int *deg)
@@ -23,18 +35,18 @@ int get_exponent(char *str, int *i, int *exp, int *deg)
     if (str[*i] == '^')
     {
         *i += 1;
-        skip_spaces(str,i);
+        skip_spaces(str, i);
         return (fill_exponent(str, i, exp, deg));
     }
-    skip_spaces(str,i);
-    if (str[*i] == '=' || str[*i] == '\0' || str[*i] == '+' || str[*i] == '-' || str[*i] == '*')
+    if (str[*i] == '=' || str[*i] == '\0'
+        || str[*i] == '+' || str[*i] == '-')
     {
-        *deg = 1;
         *exp = 1;
+        if (*deg < 1)
+            *deg = 1;
         return 0;
     }
-    else
-        return 1;
+    return 1;
 }
 
 int fill_number(char* str, int* i, double* nbr)
@@ -74,7 +86,9 @@ int fill_node(char* str, int* i, t_struct* curr, int* deg)
     }
     skip_spaces(str, i);
     if (fill_number(str, i, &curr->nb))
-        return 1; 
+        return 1;  
+    if (curr->op == '-')
+        curr->nb = -curr->nb;  
     skip_spaces(str, i);
     if (str[*i] == '\0' || str[*i] == '=')
     {
@@ -85,22 +99,20 @@ int fill_node(char* str, int* i, t_struct* curr, int* deg)
         return 1;
     *i += 1;
     skip_spaces(str, i);
-    if (str[*i] == 'X' && get_exponent(str, i, &curr->exp, deg))
+    if (str[*i] != 'X')
         return 1;
-    if (curr->op == '-' && curr->nb >= 0)
-    {
-        double tmp = curr->nb;
-        curr->nb = -tmp;
-    }
+    if (get_exponent(str, i, &curr->exp, deg))
+        return 1;
     return 0;    
 }
 
 int parser(char* src, t_struct** left, t_struct** right, int* deg)
 {
     int i = 0;
-    t_struct* head;
+    t_struct* head = NULL;
     t_struct** curr = left;
     bool equal_flag = false;
+
     while (src[i])
     {
         skip_spaces(src, &i);
@@ -109,10 +121,13 @@ int parser(char* src, t_struct** left, t_struct** right, int* deg)
         if (src[i] == '=')
         {
             if (equal_flag || !(*curr))
+            {
+                (*curr) = head;
                 return 1;
-            (*curr)->next = NULL;
+            }
             (*curr) = head;
             curr = right;
+            head = NULL;
             equal_flag = true;
             i++;
         }
@@ -131,34 +146,31 @@ int parser(char* src, t_struct** left, t_struct** right, int* deg)
             {
                 (*curr)->next = malloc(sizeof(t_struct));
                 if (!(*curr)->next)
+                {
+                    (*curr) = head;
                     return 1;
+                }
                 (*curr)->next->prev = (*curr);
                 (*curr) = (*curr)->next;
                 (*curr)->next = NULL;
             }
             if (fill_node(src, &i, *curr, deg))
-            {             
-                (*curr)->next = NULL;
+            {
                 (*curr) = head;
                 return 1;
             }
         }
         else
         {
-            if (*curr)
-            {
-                (*curr)->next = NULL;
-                (*curr) = head;
-            }
+            (*curr) = head;
             return 1;
         }
     }
     if (!equal_flag || !(*curr))
-        return 1;
-    if (*curr)
     {
-        (*curr)->next = NULL;
         (*curr) = head;
+        return 1;
     }
+    (*curr) = head;
     return 0;
 }
