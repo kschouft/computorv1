@@ -20,8 +20,6 @@ void reduc_frag(double* a, double* b)
     double test = 1;
     double areduc = 0;
     double breduc = 0;
-    (void)areduc;
-    (void)breduc;
     while (test <= min)
     {
         if ((*a / test == (int)(*a / test)) && (*b / test == (int)(*b / test)))
@@ -37,7 +35,6 @@ void reduc_frag(double* a, double* b)
 
 void complexe(t_final* final, double res)
 {
-    (void)final;
     double a = -final[1].nb;
     double b = 2 * final[2].nb;
     double c = ft_sqrt(-res);
@@ -51,9 +48,9 @@ void complexe(t_final* final, double res)
         else if (ft_fabs(a) == ft_fabs(b))
         {
             if (a < 0 || b < 0)
-                printf ("-1");
+                printf("-1");
             else
-                printf ("1");
+                printf("1");
         }
         else
         {
