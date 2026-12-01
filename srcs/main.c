@@ -56,8 +56,11 @@ int main(int ac, char **av)
         }
         return (1);
     }
-    free(str);
-    str = NULL;
+    if (ac == 1)
+    {
+        free(str);
+        str = NULL;
+    }
     if (!calc(left, right, size))
     {
         free_structs(&left, &right);

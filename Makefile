@@ -1,6 +1,6 @@
 NAME            = computor
 CC              = gcc
-CFLAGS          = -Wall -Werror -Wextra -ggdb3
+CFLAGS          = -Wall -Werror -Wextra
 HEADER          = ./includes
 INCLUDES        = -I$(HEADER)
 
