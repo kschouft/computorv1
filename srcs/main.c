@@ -23,24 +23,23 @@ void    final_init(t_final *final, int deg)
     }
 }
 
-void    show_sct(t_struct* sct)
-{
-    while((sct))
-    {
-        printf("nb = %g, op = %c, exp = %d\n", sct->nb, sct->op, sct->exp);
-        sct = sct->next;
-    }
-}
-
 int main(int ac, char **av)
 {
     char* str = NULL;
+    size_t len = 0;
+    ssize_t read;
     if (ac > 2)
         return 1;
     else if (ac == 1)
     {
-        str = readline("");
-        (void)str;
+        read = getline(&str, &len, stdin);
+        if (read == -1)
+        {
+            free(str);
+            return(1);
+        }
+        if (read > 0 && str[read - 1] == '\n')
+            str[read - 1] = '\0';
     }
     else    
         str = av[1];
@@ -50,8 +49,15 @@ int main(int ac, char **av)
     if (parser(str, &left, &right, &size) || size < 0)
     {
         free_structs(&left, &right);
+        if (ac == 1)
+        {
+            free(str);
+            str = NULL;
+        }
         return (1);
     }
+    free(str);
+    str = NULL;
     if (!calc(left, right, size))
     {
         free_structs(&left, &right);

@@ -36,12 +36,12 @@ double ft_sqrt(double nb)
         return -1;
     if (nb == 0)
         return 0; 
-    x = nb >= 1.0 ? nb : 1.0;
+    x = nb >= 1 ? nb : 1;
     i = 0;
     while (i < 50)
     {
         prev = x;
-        x = (x + nb / x) / 2.0;
+        x = (x + nb / x) / 2;
         if (x == prev)
             break;
         i++;
